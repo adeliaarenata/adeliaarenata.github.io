@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adelia Renata Frisco | Data Analytics &amp; Business Portfolio</title>
+<meta name="description" content="Portfolio of Adelia Renata Frisco, a Statistics undergraduate at Universitas Indonesia: classification, fraud detection, forecasting and SQL database projects.">
+<style>
+:root{--ink:#17191c;--muted:#5b6067;--line:#dddcd8;--accent:#23406b;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;color-scheme:light}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.wrap{max-width:960px;margin:auto;padding:0 24px}
+a{color:var(--accent);text-underline-offset:3px}a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav{display:flex;flex-wrap:wrap;gap:8px 24px;padding:20px 0;border-bottom:1px solid var(--line);font-size:15px}
+nav a{color:var(--ink);text-decoration:none}nav a:hover{text-decoration:underline}nav a:first-child{margin-right:auto;font-family:var(--serif)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.15;margin:0}
+h1{font-size:clamp(42px,8vw,76px);letter-spacing:-.015em}h2{font-size:28px}h3{font-size:24px}
+.hero{padding:88px 0 80px}.hero .role{font:italic 22px var(--serif);color:var(--muted);margin:14px 0 24px}
+.hero p{max-width:34em}.button{display:inline-block;margin-top:12px;padding:12px 22px;background:var(--ink);color:#fff;text-decoration:none}
+section.row{display:grid;grid-template-columns:220px 1fr;gap:32px;padding:52px 0;border-top:1px solid var(--line)}
+.row p{margin:0 0 14px;max-width:38em}
+article{display:grid;grid-template-columns:1fr 190px;gap:24px;padding:0 0 32px;margin-bottom:32px;border-bottom:1px solid var(--line)}
+article:last-child{border:0;margin:0;padding:0}article h3 a{color:var(--ink);text-decoration:none}article h3 a:hover{color:var(--accent)}
+.fig{font:30px/1.2 var(--serif);color:var(--accent);font-variant-numeric:tabular-nums}.fig small,.meta{display:block;font:14px/1.5 -apple-system,sans-serif;color:var(--muted)}
+ul{margin:0 0 14px;padding-left:18px;max-width:38em}li{margin-bottom:6px}
+.detail h1{font-size:clamp(32px,5vw,52px);margin:56px 0 12px}.detail .row{padding:32px 0}.detail h2{font-size:22px}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:14px;color:var(--muted)}
+@media(max-width:680px){section.row,article{grid-template-columns:1fr;gap:14px}.hero{padding:56px 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><a href="#top">Adelia Renata Frisco</a><a href="#about">About</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+<main id="app"><noscript>Please enable JavaScript to view this portfolio.</noscript></main>
+<footer>Adelia Renata Frisco, Universitas Indonesia</footer>
+</div>
+<script>
+/* EDIT YOUR CONTENT HERE. Change only the text between "quotes". */
+const CONTACT = {
+  Email: "adeliaarenata@gmail.com",
+  LinkedIn: "",   // full link, starting with https://
+  GitHub: ""
+};
+const PROJECTS = [
+{ id:"p-reviews", title:"E-Commerce Review Classification",
+  short:"Predicted whether customers recommend a product, using their reviews and basic attributes.",
+  tags:"Python, machine learning, text data", fig:"0.545 → 0.841", figNote:"TabPFN ROC-AUC after adding LLM scores, 877 test reviews (group result)",
+  overview:"A Deep Learning group project on women's clothing reviews from an online store.",
+  objective:"Test how well ready-made models predict recommendations, and whether LLM-generated scores help.",
+  dataset:"Women's E-Commerce Clothing Reviews (Kaggle). 23,486 reviews, 22,627 after cleaning. 81.9% recommend the product.",
+  method:["80:20 train and test split","TabPFN compared with XGBoost on tabular features","TabPFN compared with logistic regression on TF-IDF text features","Five LLM scores (Gemini 2.5) added to the tabular features"],
+  mine:["Preprocessed the data and split it into training and test sets","Built the TF-IDF and logistic regression baseline","Merged the tabular features with the LLM-generated scores"],
+  tools:"Python, Google Colab",
+  results:["My baseline: ROC-AUC 0.951 with the full training data","Tabular features: XGBoost 0.564, TabPFN 0.546","TF-IDF with 3,000 training reviews: TabPFN 0.918, logistic regression 0.915"],
+  findings:["Most of the predictive signal came from the review text","The sentiment score mattered most among the LLM scores"],
+  conclusion:"Tabular features alone were close to random guessing. Review text made the difference.",
+  limits:["The LLM experiment used only 877 test reviews","We did not test an LLM that predicts the label directly"],
+  business:"A seller could screen reviews with a light model first, then check selected ones with an LLM. We have not tested this workflow.",
+  links:{Report:"",Notebook:"",Slides:""} },
+{ id:"p-fraud", title:"Bank Account Fraud Detection",
+  short:"Compared classification models and imbalance strategies for detecting rare fraud cases.",
+  tags:"Python, scikit-learn, imbalanced data", fig:"0.5101", figNote:"Test recall at a 5% false positive rate, logistic regression with SMOTE",
+  overview:"A group case study on detecting fraudulent bank account applications.",
+  objective:"Find out which models and imbalance strategies detect fraud best when fraud is rare.",
+  dataset:"Bank Account Fraud, a synthetic dataset of 1,000,000 applications. 1.10% are fraud.",
+  method:["Time-based split: strategies chosen on month 5, final test on months 6 and 7","Logistic regression, decision tree, KNN, Gaussian naive Bayes and linear SVM","No balancing, class weights, SMOTE and random undersampling where supported"],
+  mine:["Built and compared the five classical models","Compared the imbalance strategies, with light hyperparameter tuning"],
+  tools:"Python, scikit-learn",
+  results:["Logistic regression with SMOTE: recall at 5% FPR of 0.5138 on validation and 0.5101 on test","Group result from the ensemble part: XGBoost reached 0.5497 on test"],
+  findings:["For linear models, balancing mainly moved the decision threshold and barely changed how cases were ranked","Accuracy was misleading because so few applications were fraud"],
+  conclusion:"Among the classical models, the two linear models ranked fraud cases best.",
+  limits:["The data is synthetic","One time-based split, without confidence intervals"],
+  business:"At a 5% false positive rate, my selected model would catch about 1,470 of 2,878 fraud cases, with about 10,100 false alarms. A bank would need to weigh review cost against missed fraud.",
+  links:{Report:"",Notebook:""} },
+{ id:"p-power", title:"Hourly Electricity Consumption Forecasting",
+  short:"Applied time series models to hourly electricity consumption and its daily pattern.",
+  tags:"R, SARIMA, forecasting", fig:"2.30%", figNote:"MAPE on a 24-hour hold-out test (group result)",
+  overview:"A Forecasting Methods group project on hourly electricity data.",
+  objective:"Model the daily pattern in electricity consumption and forecast it.",
+  dataset:"62,810 hourly observations from 2019 to 2026. The model was estimated on 17,521 observations.",
+  method:["Exploratory analysis and stationarity checks","Comparison of candidate seasonal models","SARIMA(2,0,1)(2,1,0)[24], evaluated on a 24-hour hold-out"],
+  mine:["Estimated the model parameters and wrote out the fitted model","Participated in group discussions"],
+  tools:"R",
+  results:["Training RMSE: 118.66 MW","Hold-out MAPE: 2.30%"],
+  findings:["Consumption follows a clear 24-hour cycle"],
+  conclusion:"The seasonal model captured the daily pattern well over the short test period.",
+  limits:["The test covers only 24 hours","321 missing time intervals were not filled in"],
+  business:"Short-term forecasts like this could support daily supply planning. We did not test that use.",
+  links:{Report:"",Notebook:""} }
+,
+{ id:"p-delivery", title:"Amazon Delivery Database",
+  short:"A relational database for delivery orders, queried with SQL.",
+  tags:"SQL, SQLite, database design", fig:"3NF", figNote:"Five related tables: order, delivery, vehicle, area and category (group result)",
+  overview:"A database group project built around Amazon delivery data.",
+  objective:"Store delivery information in a structured way, connect the tables and reduce repeated data.",
+  dataset:"Amazon Delivery Dataset (Kaggle).",
+  method:["Entity relationship diagram","Normalization to third normal form","SQL implementation in SQLite","A simple graphical interface"],
+  mine:["Took part in group discussions","Wrote up the SQL implementation section of the report"],
+  tools:"SQL, SQLite",
+  results:["Five related tables linked by primary and foreign keys","Queries for filtering, sorting, counting and joining delivery data"],
+  findings:["Normalization reduced repeated data"],
+  conclusion:"The group built a working database with a graphical interface.",
+  limits:["The interface needs fuller data management and input validation"],
+  business:"A structure like this makes it easier to look up slow deliveries by vehicle or area. We did not measure any business impact.",
+  links:{Report:""} }
+];
+/* END OF CONTENT. No need to edit below. */
+const app=document.getElementById("app");
+const list=a=>"<ul>"+a.map(x=>"<li>"+x+"</li>").join("")+"</ul>";
+const row=(id,h,body)=>`<section class="row" id="${id}"><h2>${h}</h2><div>${body}</div></section>`;
+const links=o=>Object.entries(o).filter(([k,v])=>v).map(([k,v])=>`<a href="${k==="Email"?"mailto:":""}${v}">${k}</a>`).join("<br>");
+function home(){return `<header class="hero" id="top"><h1>Adelia Renata Frisco</h1><div class="role">Data Analytics &amp; Business Portfolio</div><p>Statistics student at Universitas Indonesia, interested in data analyst and business analyst work, with a secondary interest in consulting and strategy.</p><a class="button" href="#projects">See my projects</a></header>`
++row("about","About","<p>I am a Statistics undergraduate at Universitas Indonesia, currently in my fifth semester, with an interest in data analytics, business analysis, and problem-solving.</p><p>Through academic projects and organizational experiences, I have learned to work with data, look for patterns, and explain what they mean for a decision.</p>")
++row("projects","Selected projects",PROJECTS.map(p=>`<article><div><h3><a href="#${p.id}">${p.title}</a></h3><p>${p.short}</p><span class="meta">${p.tags}</span><a href="#${p.id}">Read the project</a></div><div class="fig">${p.fig}<small>${p.figNote}</small></div></article>`).join(""))
++row("experience","Experience and leadership","<h3>Project Officer / PIC</h3><p class='meta'>Young Entrepreneur Days UI 2025, BEM FMIPA UI. May to December 2025</p>"+list(["Coordinated an event with more than 600 participating teams and 1,800 applicants","Worked with an 86-member committee across 11 divisions","Managed coordination and execution as Project Officer"]))
++row("skills","Technical skills","<p><b>Data:</b> SQL, Python, R, Microsoft Excel</p><p><b>Design and documentation:</b> Figma, Notion, Canva</p>")
++row("contact","Contact",`<p>${links(CONTACT)||"Contact details will be added soon."}</p>`)}
+function detail(p){return `<div class="detail"><h1>${p.title}</h1><p><a href="#projects">Back to all projects</a></p>`
++[["Overview",p.overview],["Objective",p.objective],["Dataset",p.dataset],["Methodology",list(p.method)],["My contribution",list(p.mine)],["Tools and technologies",p.tools],["Key results",list(p.results)],["Key findings",list(p.findings)],["Conclusion",p.conclusion],["Limitations",list(p.limits)],["Business implication",p.business],["Project materials",links(p.links)||"Materials will be added after personal data is removed."]].map(([h,b])=>row("",h,b.startsWith("<ul")?b:"<p>"+b+"</p>")).join("")+"</div>"}
+function route(){const h=location.hash.slice(1),p=PROJECTS.find(x=>x.id===h);app.innerHTML=p?detail(p):home();
+document.title=(p?p.title+" | ":"")+"Adelia Renata Frisco"+(p?"":" | Data Analytics & Business Portfolio");
+const t=!p&&h&&document.getElementById(h);t?t.scrollIntoView():scrollTo(0,0)}
+addEventListener("hashchange",route);route();
+</script>
+</body>
+</html>
