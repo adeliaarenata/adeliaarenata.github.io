@@ -10,7 +10,7 @@
 *{box-sizing:border-box}html{scroll-behavior:smooth;color-scheme:light}
 body{margin:0;background:#fff;color:var(--ink);font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 .wrap{max-width:960px;margin:auto;padding:0 24px}
-a{color:var(--accent);text-underline-offset:3px}a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+a{overflow-wrap:anywhere;color:var(--accent);text-underline-offset:3px}a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 nav{display:flex;flex-wrap:wrap;gap:8px 24px;padding:20px 0;border-bottom:1px solid var(--line);font-size:15px}
 nav a{color:var(--ink);text-decoration:none}nav a:hover{text-decoration:underline}nav a:first-child{margin-right:auto;font-family:var(--serif)}
 h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.15;margin:0}
@@ -40,7 +40,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:14px;color
 /* EDIT YOUR CONTENT HERE. Change only the text between "quotes". */
 const CONTACT = {
   Email: "adeliaarenata@gmail.com",
-  LinkedIn: "",   // full link, starting with https://
+  LinkedIn: "https://www.linkedin.com/in/adelia-frisco-b21081310/",
   GitHub: "https://github.com/adeliaarenata"
 };
 const PROJECTS = [
@@ -58,7 +58,7 @@ const PROJECTS = [
   conclusion:"Customer review text provided a stronger predictive signal than structured product features.",
   limits:["The LLM experiment used only 877 test reviews","We did not test an LLM that predicts the label directly"],
   business:"A shop could run a light model on all reviews and only send some to an LLM. We have not tried this.",
-  files:[["Report","reviews-report.pdf","reviews-report.docx"],["Slides","reviews-slides.pdf"],["Notebook","reviews-notebook.ipynb"]] },
+  files:[["Report","reviews-report.pdf","reviews-report.pdf","reviews-report.docx"],["Slides","reviews-slides.pdf"],["Notebook","reviews-notebook.ipynb"]] },
 { id:"p-fraud", title:"Bank Account Fraud Detection",
   short:"Only about 1 in 90 applications here is fraud. I compared models and ways of handling that imbalance.",
   tags:"Python, scikit-learn, imbalanced data", fig:"0.5101", figNote:"Test recall at a 5% false positive rate, logistic regression with SMOTE",
@@ -79,7 +79,7 @@ const PROJECTS = [
   tags:"R, SARIMA, forecasting", fig:"2.30%", figNote:"MAPE on a 24-hour hold-out test (group result)",
   overview:"A group project for our Forecasting Methods course.",
   objective:"Find the daily pattern in electricity consumption and use it to forecast.",
-  dataset:"62,810 hourly observations from 2019 to 2026. The model was estimated on 17,521 observations.",
+  dataset:"62,810 hourly observations from 2019 to 2026. The model was estimated on 17,521 observations. The 24-hour test ran from 30 December 2020, 02:00, to 31 December 2020, 01:00.",
   method:["Exploratory analysis and stationarity checks","Comparison of candidate seasonal models","SARIMA(2,0,1)(2,1,0)[24], evaluated on a 24-hour hold-out"],
   mine:["Estimated the model parameters and wrote out the fitted model","Participated in group discussions"],
   tools:"R",
@@ -112,12 +112,12 @@ const list=a=>"<ul>"+a.map(x=>"<li>"+x+"</li>").join("")+"</ul>";
 const row=(id,h,body)=>`<section class="row" id="${id}"><h2>${h}</h2><div>${body}</div></section>`;
 const links=o=>Object.entries(o).filter(([k,v])=>v).map(([k,v])=>`<a href="${k==="Email"?"mailto:":""}${v}">${k}</a>`).join("<br>");
 const REPO="https://github.com/adeliaarenata/adeliaarenata.github.io/blob/main/";
-const materials=f=>"<ul class='files'>"+f.map(([n,v,d])=>{const nb=v.endsWith(".ipynb"),dl=d||v;return `<li><span>${n}</span><a href="${nb?REPO+v:v}" target="_blank" rel="noopener" aria-label="View ${n}">View</a><a href="${dl}" download aria-label="Download ${n}">Download (${dl.split(".").pop().toUpperCase()})</a></li>`}).join("")+"</ul>";
+const materials=f=>"<ul class='files'>"+f.map(([n,v,d,x])=>{const nb=v.endsWith(".ipynb"),dl=d||v;return `<li><span>${n}</span><a href="${nb?REPO+v:v}" target="_blank" rel="noopener" aria-label="View ${n}">View</a><a href="${dl}" download aria-label="Download ${n}">Download (${dl.split(".").pop().toUpperCase()})</a>${x?`<a href="${x}" download>Download DOCX</a>`:""}</li>`}).join("")+"</ul>";
 function home(){return `<header class="hero" id="top"><h1>Adelia Renata Frisco</h1><div class="role">Data Analytics &amp; Business Portfolio</div><p>I study Statistics at Universitas Indonesia and I am looking for data analyst or business analyst internships. I am also curious about consulting and strategy.</p><a class="button" href="#projects">See my projects</a></header>`
 +row("about","About","<p>I am in my fifth semester of Statistics at Universitas Indonesia. I like working out what a dataset is saying and what someone could do with that.</p><p>Outside class, I was Project Officer for YED UI 2025, where I learned to keep a large team moving.</p>")
 +row("projects","Selected projects",PROJECTS.map(p=>`<article><div><h3><a href="#${p.id}">${p.title}</a></h3><p>${p.short}</p><span class="meta">${p.tags}</span><a href="#${p.id}">Read the project</a></div><div class="fig">${p.fig}<small>${p.figNote}</small></div></article>`).join(""))
-+row("experience","Experience and leadership","<h3>Project Officer / PIC</h3><p class='meta'>Young Entrepreneur Days UI 2025, BEM FMIPA UI. July to December 2025</p>"+list(["Coordinated an event with more than 600 participating teams and 1,800 applicants","Worked with an 86-member committee across 11 divisions","Managed coordination and execution as Project Officer"]))
-+row("skills","Technical skills","<p><b>Data:</b> SQL, Python, R, Microsoft Excel</p><p><b>Design and documentation:</b> Figma, Notion, Canva</p>")
++row("experience","Experience and leadership","<h3>Project Officer / PIC</h3><p class='meta'>Young Entrepreneur Days UI 2025, BEM FMIPA UI. July to December 2025</p>"+list(["Coordinated an event with more than 600 participating teams and 1,800 applicants","Worked with an 86-member committee across 11 divisions"]))
++row("skills","Technical skills","<p><b>Programming &amp; Querying</b><br>Python, R, SQL</p><p><b>Libraries</b><br>Pandas, NumPy, Scikit-learn, Statsmodels</p><p><b>Methods</b><br>Statistical Analysis, Machine Learning, Time Series Forecasting, Data Visualization</p><p><b>Tools</b><br>Microsoft Excel, Google Colab, Jupyter Notebook, SQLite, Figma, Notion, Canva</p><p><b>Languages</b><br>Indonesian — Native<br>English — Upper Intermediate (B2)</p>")
 +row("contact","Contact",Object.entries(CONTACT).filter(([k,v])=>v).map(([k,v])=>`<p>${k}: <a href="${k==="Email"?"mailto:":""}${v}">${v.replace("https://","")}</a></p>`).join(""))}
 function detail(p){return `<div class="detail"><h1>${p.title}</h1><p><a href="#projects">Back to all projects</a></p>`
 +[["Overview",p.overview],["Objective",p.objective],["Dataset",p.dataset],["Methodology",list(p.method)],["My contribution",list(p.mine)],["Tools and technologies",p.tools],["Key results",list(p.results)],["Key findings",list(p.findings)],["Conclusion",p.conclusion],["Limitations",list(p.limits)],["Business implication",p.business],["Project materials",materials(p.files)]].map(([h,b])=>row("",h,b.startsWith("<ul")?b:"<p>"+b+"</p>")).join("")+"</div>"}
